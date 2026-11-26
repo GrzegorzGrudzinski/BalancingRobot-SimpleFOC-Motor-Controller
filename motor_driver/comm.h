@@ -23,7 +23,7 @@ typedef struct __attribute__((packed)) {
     uint16_t seq;        // +1 for every command send from master
     float   value1;      // 
     float   value2;      // 
-    uint8_t checksum;    // XOR 
+    uint8_t checksum;    // CRC-8 
 } MotorPacket_t;
 static_assert(sizeof(MotorPacket_t) == FRAME_SIZE, "MotorPacket_t size mismatch with STM32");
 
@@ -42,7 +42,7 @@ typedef struct __attribute__((packed)) {
     float mot2_vel;
     float mot2_pos;
     float mot2_A;
-    uint8_t checksum;    // XOR
+    uint8_t checksum;    // CRC-8
 } FeedbackPacket_t;
 static_assert(sizeof(FeedbackPacket_t) == FEEDBACK_FRAME_SIZE, "FeedbackPacket_t size mismatch with STM32");
 

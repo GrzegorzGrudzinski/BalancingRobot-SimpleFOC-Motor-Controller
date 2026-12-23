@@ -99,9 +99,9 @@ extern robot_states_t state;
 // =====================================
 // SAFETY LIMITS
 // =====================================
-#define MOT_LIMIT          3.0f  // Motor target limit
+#define MOT_LIMIT          4.0f  // Motor target limit
 
-#define STALL_TORQUE_MIN   0.85f    // 0.3  // ---- 0.3 Min target (A / V) leading to movement 
+#define STALL_TORQUE_MIN   2.0f    // Min target (A / V) leading to movement 
 #define STALL_VEL_MAX      1.0f   // Max vel. considered as no movement
 #define STALL_TIMEOUT_MS   500   // Timeout (in ms) of stall before throwing error
 
@@ -113,6 +113,7 @@ extern robot_states_t state;
 #define MOT_D_SYNC_WHEELS   0.02f   // [A/(rad/s)] ??
 
 #define MOT_SYNC_MAX        0.5f    // [A]
+#define MOT_SYNC_IN_RUN     1       // 1: wheel sync in RUN, 0: off, the STM yaw loop holds the heading
 
 #define SYNC_TURN_ENTER 0.08f   // above -> turning
 #define SYNC_TURN_EXIT  0.04f   // below -> going

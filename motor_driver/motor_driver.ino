@@ -215,7 +215,7 @@ void loop() {
     if (state == MOTOR_TEST) {
       motors_sync_move(mot1_target, mot2_target, false, comp_enabled_flag);
     } else {
-      bool sync_enabled_flag = (state == RUN && error_state == ERR_OK);
+      bool sync_enabled_flag = MOT_SYNC_IN_RUN && (state == RUN && error_state == ERR_OK);
       motors_sync_move(mot1_target, mot2_target, sync_enabled_flag, comp_enabled_flag);
     }
   }
